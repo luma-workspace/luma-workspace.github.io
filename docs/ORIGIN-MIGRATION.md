@@ -1,16 +1,16 @@
 # Moving Luma to its own origin
 
-Status: approved in principle (organization `luma-workspace`). Steps are carried out one at a time; the current address keeps working until the new one is verified and the owner decides to retire it.
+Status: steps 1 and 2 done (29 November 2026). Luma 2.2.0 is live and verified at `https://luma-workspace.github.io/`. Step 3 (moving the iPhone app) is up to the owner; step 4 (retiring the old address) needs separate approval. Until then both addresses serve the same code.
 
 ## Why
 
-Browsers keep IndexedDB, localStorage and caches per origin (`https://host`), not per path. Luma currently shares `https://shirabarshalom.github.io` with the account's other GitHub Pages sites. A GitHub organization has its own `<org>.github.io` host, so Luma becomes the only app on that origin. Free; no domain, server or paid plan.
+Browsers keep IndexedDB, localStorage and caches per origin (`https://host`), not per path. The old address shares `https://shirabarshalom.github.io` with the account's other GitHub Pages sites. A GitHub organization has its own `<org>.github.io` host, so Luma becomes the only app on that origin. Free; no domain, server or paid plan.
 
 ## Addresses
 
 | | Address |
 |---|---|
-| Current (stays until retired) | `https://shirabarshalom.github.io/luma-work-planner/` |
+| Old (stays until retired) | `https://shirabarshalom.github.io/luma-work-planner/` |
 | New | `https://luma-workspace.github.io/` |
 
 The new repository is `luma-workspace/luma-workspace.github.io`, which GitHub serves at the organization's root. Luma uses only relative paths, so the code runs there unchanged. Keep the organization dedicated to Luma: any other Pages site in it would share the origin again.
@@ -32,7 +32,11 @@ GitHub does not let tools create organizations for a personal account; this step
 
 Then tell me it exists. Everything after this I can do with the access the GitHub CLI already has (no new token, no secrets).
 
-## Step 2 - publish the new copy (me, about 5 minutes)
+## Step 2 - publish the new copy (done)
+
+Verified after publishing: the deploy workflow's tests passed; HTTPS with HSTS and HTTP redirect; strict CSP; service worker scope `https://luma-workspace.github.io/`; offline reload; a backup exported through the old address's UI restored completely through the new address's UI (tasks, schedule, counts, questions, greeting name) and worked offline; no request to any other origin; no errors or CSP violations in Chromium and WebKit. The old address kept working throughout.
+
+What was done:
 
 1. Create the public repository `luma-workspace/luma-workspace.github.io` (empty).
 2. Push the current `main` with its history. No code changes.

@@ -1,5 +1,7 @@
 # Luma · לומה
 
+Open and install: **https://luma-workspace.github.io/** (Safari → Share → Add to Home Screen). Moving an existing install: [`docs/ORIGIN-MIGRATION.md`](docs/ORIGIN-MIGRATION.md).
+
 Luma is a calm, Hebrew, right-to-left, mobile-first personal work planner that runs entirely in the browser and works offline. It shows what is happening now, counts handled inquiries, keeps three important tasks in view, follows a fixed weekly schedule and carries unfinished tasks forward automatically.
 
 There is no account, server, cloud database, synchronization, AI API, telemetry or secret key. All data stays on the device.
